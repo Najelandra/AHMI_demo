@@ -3,6 +3,11 @@
 # Install with:  python -m pip install -r requirements.txt
 # ============================================================
 
+# --- React UI backend (api.py) ---
+fastapi>=0.115.0           # REST API framework
+uvicorn[standard]>=0.30.0  # ASGI server
+python-multipart>=0.0.9    # multipart/form-data (audio upload)
+
 openai-whisper>=20231117   # local speech-to-text (pulls in torch CPU automatically)
 sounddevice>=0.4.6         # microphone capture (PortAudio)
 soundfile>=0.12.1          # WAV read/write
