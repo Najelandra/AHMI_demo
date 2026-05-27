@@ -1,0 +1,29 @@
+{
+  "session_name": "Single-question smoke test",
+  "language": "en",
+  "profile_dimensions": [
+    "speed_preference",
+    "eco_vs_flow",
+    "anticipation",
+    "tor_firmness",
+    "hmi_verbosity"
+  ],
+  "max_adjustment": 1.0,
+  "questions": [
+    {
+      "id": "driving_speed",
+      "question": "How did the driving speed feel during the autonomous section? Too slow, just right, or too fast?",
+      "satisfaction_rubric": "1 = strong complaint either direction. 5 = mixed feelings. 10 = perfect speed throughout.",
+      "dimension_mappings": [
+        {
+          "dimension": "speed_preference",
+          "rule": "PRIMARY (typical ±0.4 to ±0.6; up to ±1.0). 'too slow' -> +0.4 to +1.0. 'too fast' -> -0.4 to -1.0. Endorses -> OMIT."
+        },
+        {
+          "dimension": "eco_vs_flow",
+          "rule": "SECONDARY by INFERENCE (max ±0.3). Wants faster -> +0.1 to +0.3. Wants slower -> -0.1 to -0.3. Endorses -> OMIT."
+        }
+      ]
+    }
+  ]
+}

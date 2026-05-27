@@ -1,0 +1,122 @@
+{
+  "created_at": "2026-05-27T16:56:20",
+  "updated_at": "2026-05-27T17:10:55",
+  "dimensions": {
+    "speed_preference": 5.6,
+    "eco_vs_flow": 4.5,
+    "anticipation": 4.8,
+    "tor_firmness": 4.1,
+    "hmi_verbosity": 4.4
+  },
+  "history": [
+    {
+      "timestamp": "2026-05-27T16:57:23",
+      "session_id": "onboarding_20260527_165620",
+      "question_id": "late_for_meeting",
+      "transcript": "overtake some cars.",
+      "satisfaction": null,
+      "adjustments": {
+        "speed_preference": 1.0,
+        "eco_vs_flow": 0.5
+      }
+    },
+    {
+      "timestamp": "2026-05-27T16:58:21",
+      "session_id": "onboarding_20260527_165620",
+      "question_id": "trip_planning",
+      "transcript": "I just rely on the GPS.",
+      "satisfaction": null,
+      "adjustments": {
+        "anticipation": -1.0,
+        "hmi_verbosity": -0.4
+      }
+    },
+    {
+      "timestamp": "2026-05-27T16:58:39",
+      "session_id": "onboarding_20260527_165620",
+      "question_id": "gps_sudden_alert",
+      "transcript": "stressful",
+      "satisfaction": 3,
+      "adjustments": {
+        "tor_firmness": -1.5
+      }
+    },
+    {
+      "timestamp": "2026-05-27T16:58:58",
+      "session_id": "onboarding_20260527_165620",
+      "question_id": "phone_notifications",
+      "transcript": "I turn off all minorifications.",
+      "satisfaction": null,
+      "adjustments": {
+        "hmi_verbosity": -1.0
+      }
+    },
+    {
+      "timestamp": "2026-05-27T16:59:28",
+      "session_id": "onboarding_20260527_165620",
+      "question_id": "passenger_pet_peeve",
+      "transcript": "If they are too aggressive, that bothers me.",
+      "satisfaction": null,
+      "adjustments": {
+        "eco_vs_flow": -1.0,
+        "speed_preference": -0.4
+      }
+    },
+    {
+      "timestamp": "2026-05-27T17:02:41",
+      "session_id": "session_20260527_170221",
+      "question_id": "driving_speed",
+      "transcript": "It was the right speed.",
+      "satisfaction": 10,
+      "adjustments": {}
+    },
+    {
+      "timestamp": "2026-05-27T17:03:12",
+      "session_id": "session_20260527_170221",
+      "question_id": "driving_style",
+      "transcript": "It felt smooth.",
+      "satisfaction": 8,
+      "adjustments": {}
+    },
+    {
+      "timestamp": "2026-05-27T17:03:37",
+      "session_id": "session_20260527_170221",
+      "question_id": "advance_warning",
+      "transcript": "Need more time to understand the decision that the car is going to have.",
+      "satisfaction": 5,
+      "adjustments": {
+        "anticipation": 0.6,
+        "hmi_verbosity": 0.2
+      }
+    },
+    {
+      "timestamp": "2026-05-27T17:10:09",
+      "session_id": "session_20260527_170221",
+      "question_id": "tor_experience",
+      "transcript": "you must hurry.",
+      "satisfaction": 5,
+      "adjustments": {
+        "tor_firmness": 0.6
+      }
+    },
+    {
+      "timestamp": "2026-05-27T17:10:31",
+      "session_id": "session_20260527_170221",
+      "question_id": "system_transparency",
+      "transcript": "I would like to have more information.",
+      "satisfaction": 5,
+      "adjustments": {
+        "hmi_verbosity": 0.6,
+        "anticipation": 0.2
+      }
+    },
+    {
+      "timestamp": "2026-05-27T17:10:55",
+      "session_id": "session_20260527_170221",
+      "question_id": "proactive_suggestions",
+      "transcript": "It was helpful.",
+      "satisfaction": 8,
+      "adjustments": {}
+    }
+  ]
+}

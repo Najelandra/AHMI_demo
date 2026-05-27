@@ -1,0 +1,33 @@
+{
+  "timestamp": "20260527_170046",
+  "selected_benefit_ids": [
+    "money_saved"
+  ],
+  "all_benefits": {
+    "time_saved": {
+      "value": 19.3,
+      "label": "save you about 19 minutes per month"
+    },
+    "free_time": {
+      "value": 240.0,
+      "label": "free up about 4.0 hours per month that you currently spend focused on the road"
+    },
+    "money_saved": {
+      "value": 2.62,
+      "label": "save approximately 2.62 euros per month in fuel"
+    },
+    "fatigue": {
+      "value": 65,
+      "label": "significantly reduce driving fatigue (65% lower mental load)"
+    },
+    "safety": {
+      "value": 40,
+      "label": "lower your accident risk by 40% on this highway section"
+    }
+  },
+  "popup_text": "Based on your driving profile, switching to autonomous mode for the next 20 km of highway would save approximately 2.62 euros per month in fuel.\n\nWould you like to activate it now?",
+  "transcript": "Yes.",
+  "decision": "yes",
+  "reason": "The driver gave a direct affirmative response.",
+  "audio_file": "results\\audio\\20260527_170046_proactive_response.wav"
+}

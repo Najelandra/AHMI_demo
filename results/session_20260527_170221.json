@@ -1,0 +1,142 @@
+{
+  "session_id": "session_20260527_170221",
+  "session_name": "Post-drive feedback (TrustDrive L3)",
+  "timestamp": "20260527_170221",
+  "language": "en",
+  "whisper_model": "base",
+  "questions_source": "questions\\post_drive_feedback.json",
+  "results": [
+    {
+      "question_id": "driving_speed",
+      "question": "How did the driving speed feel during the autonomous section? Too slow, just right, or too fast?",
+      "audio_file": "results\\audio\\20260527_170221_q1_driving_speed.wav",
+      "duration_s": 2.42,
+      "transcript": "It was the right speed.",
+      "satisfaction": 10,
+      "adjustments": {},
+      "profile_changes": {},
+      "reasoning": "The driver endorsed the current behavior, stating it was the right speed.",
+      "key_phrases": [
+        "It was the right speed"
+      ]
+    },
+    {
+      "question_id": "driving_style",
+      "question": "How was the overall driving style? Did it feel smooth and economical, or quick and decisive?",
+      "audio_file": "results\\audio\\20260527_170221_q2_driving_style.wav",
+      "duration_s": 2.03,
+      "transcript": "It felt smooth.",
+      "satisfaction": 8,
+      "adjustments": {},
+      "profile_changes": {},
+      "reasoning": "The driver endorsed the current behavior by stating it felt smooth without expressing any desire for change.",
+      "key_phrases": [
+        "It felt smooth"
+      ]
+    },
+    {
+      "question_id": "advance_warning",
+      "question": "When the system was about to do something like an overtake or speed change, did you get enough warning beforehand?",
+      "audio_file": "results\\audio\\20260527_170221_q3_advance_warning.wav",
+      "duration_s": 4.0,
+      "transcript": "Need more time to understand the decision that the car is going to have.",
+      "satisfaction": 5,
+      "adjustments": {
+        "anticipation": 0.6,
+        "hmi_verbosity": 0.2
+      },
+      "profile_changes": {
+        "anticipation": {
+          "before": 4.0,
+          "after": 4.6,
+          "delta": 0.6,
+          "delta_raw": 0.6
+        },
+        "hmi_verbosity": {
+          "before": 3.6,
+          "after": 3.8,
+          "delta": 0.2,
+          "delta_raw": 0.2
+        }
+      },
+      "reasoning": "The driver complained about needing more time to understand the car's decisions, indicating a desire for more warning.",
+      "key_phrases": [
+        "Need more time to understand the decision"
+      ]
+    },
+    {
+      "question_id": "tor_experience",
+      "question": "How did the takeover request feel? Was it gradual and gentle, or quick and urgent? Did the pacing fit you?",
+      "audio_file": "results\\audio\\20260527_170221_q4_tor_experience.wav",
+      "duration_s": 1.38,
+      "transcript": "you must hurry.",
+      "satisfaction": 5,
+      "adjustments": {
+        "tor_firmness": 0.6
+      },
+      "profile_changes": {
+        "tor_firmness": {
+          "before": 3.5,
+          "after": 4.1,
+          "delta": 0.6,
+          "delta_raw": 0.6
+        }
+      },
+      "reasoning": "The driver complained about the takeover request pacing, wanting it to hurry.",
+      "key_phrases": [
+        "you must hurry"
+      ]
+    },
+    {
+      "question_id": "system_transparency",
+      "question": "How well did the system explain what it was doing? Would you have liked more information about its decisions, or was it about right?",
+      "audio_file": "results\\audio\\20260527_170221_q5_system_transparency.wav",
+      "duration_s": 2.7,
+      "transcript": "I would like to have more information.",
+      "satisfaction": 5,
+      "adjustments": {
+        "hmi_verbosity": 0.6,
+        "anticipation": 0.2
+      },
+      "profile_changes": {
+        "hmi_verbosity": {
+          "before": 3.8,
+          "after": 4.4,
+          "delta": 0.6,
+          "delta_raw": 0.6
+        },
+        "anticipation": {
+          "before": 4.6,
+          "after": 4.8,
+          "delta": 0.2,
+          "delta_raw": 0.2
+        }
+      },
+      "reasoning": "The driver complained about wanting more information from the system.",
+      "key_phrases": [
+        "I would like to have more information"
+      ]
+    },
+    {
+      "question_id": "proactive_suggestions",
+      "question": "While you were driving manually, did the system suggest engaging autonomous mode? Was that helpful, too pushy, or not enough?",
+      "audio_file": "results\\audio\\20260527_170221_q6_proactive_suggestions.wav",
+      "duration_s": 1.48,
+      "transcript": "It was helpful.",
+      "satisfaction": 8,
+      "adjustments": {},
+      "profile_changes": {},
+      "reasoning": "The driver endorsed the current behavior, stating it was helpful.",
+      "key_phrases": [
+        "It was helpful"
+      ]
+    }
+  ],
+  "profile_after": {
+    "speed_preference": 5.6,
+    "eco_vs_flow": 4.5,
+    "anticipation": 4.8,
+    "tor_firmness": 4.1,
+    "hmi_verbosity": 4.4
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "session_name": "In-drive voice commands",
+  "language": "en",
+  "intents": [
+    {
+      "id": "music_play",
+      "description": "Start playing music",
+      "examples": ["play music", "put some music on", "start the music"],
+      "parameters": []
+    },
+    {
+      "id": "music_pause",
+      "description": "Pause or stop music",
+      "examples": ["pause music", "stop the music", "silence please"],
+      "parameters": []
+    },
+    {
+      "id": "music_next",
+      "description": "Skip to the next song",
+      "examples": ["next song", "skip this", "next track"],
+      "parameters": []
+    },
+    {
+      "id": "music_previous",
+      "description": "Go back to the previous song",
+      "examples": ["previous song", "go back", "play the last one"],
+      "parameters": []
+    },
+    {
+      "id": "volume_up",
+      "description": "Increase the volume",
+      "examples": ["volume up", "louder", "turn it up"],
+      "parameters": []
+    },
+    {
+      "id": "volume_down",
+      "description": "Decrease the volume",
+      "examples": ["volume down", "lower", "turn it down a bit"],
+      "parameters": []
+    },
+    {
+      "id": "climate_temp_up",
+      "description": "Increase cabin temperature by 1 degree",
+      "examples": ["a bit warmer", "raise the temperature", "warmer please"],
+      "parameters": []
+    },
+    {
+      "id": "climate_temp_down",
+      "description": "Decrease cabin temperature by 1 degree",
+      "examples": ["a bit colder", "lower the temperature", "cooler please"],
+      "parameters": []
+    },
+    {
+      "id": "climate_set",
+      "description": "Set cabin temperature to a specific value in Celsius",
+      "examples": ["set temperature to 21", "I want 22 degrees", "make it 20"],
+      "parameters": ["temperature_celsius"]
+    },
+    {
+      "id": "navigation_home",
+      "description": "Navigate to home",
+      "examples": ["take me home", "let's go home", "navigate home"],
+      "parameters": []
+    },
+    {
+      "id": "navigation_query",
+      "description": "Navigate to a specific destination",
+      "examples": ["take me to Milan", "navigate to the airport", "go to the office"],
+      "parameters": ["destination"]
+    },
+    {
+      "id": "system_query",
+      "description": "Driver asks the system what it is doing, why, or about the trip state. Free-form question.",
+      "examples": ["what are you doing?", "why are we slowing down?", "how long until we arrive?", "are we in the right lane?"],
+      "parameters": []
+    },
+    {
+      "id": "stop_session",
+      "description": "Driver wants to end the voice command session",
+      "examples": ["stop listening", "that's all", "I'm done", "exit voice mode"],
+      "parameters": []
+    },
+    {
+      "id": "unknown",
+      "description": "The response does not clearly match any known intent, is off-topic, or is empty",
+      "examples": [],
+      "parameters": []
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "session_id": "voice_cmds_20260527_170105",
+  "timestamp": "20260527_170105",
+  "turns": [
+    {
+      "turn": 1,
+      "timestamp": "2026-05-27T17:01:46",
+      "audio_file": "results\\audio\\20260527_170105_voice_t01.wav",
+      "transcript": "Decrease the temperature.",
+      "intent_id": "climate_temp_down",
+      "parameters": {},
+      "confidence": "high",
+      "reasoning": "The driver explicitly asked to decrease the temperature.",
+      "confirmation": "Lowering the cabin temperature.",
+      "mock_car_state": null
+    }
+  ]
+}

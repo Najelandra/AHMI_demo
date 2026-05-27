@@ -1,0 +1,104 @@
+{
+  "session_name": "Post-drive feedback (TrustDrive L3)",
+  "language": "en",
+  "profile_dimensions": [
+    "speed_preference",
+    "eco_vs_flow",
+    "anticipation",
+    "tor_firmness",
+    "hmi_verbosity"
+  ],
+  "max_adjustment": 1.0,
+  "questions": [
+    {
+      "id": "driving_speed",
+      "question": "How did the driving speed feel during the autonomous section? Too slow, just right, or too fast?",
+      "satisfaction_rubric": "1 = strong complaint either direction. 5 = mixed feelings or inconsistent. 10 = perfect speed throughout. Hedged complaints map to 3-5.",
+      "dimension_mappings": [
+        {
+          "dimension": "speed_preference",
+          "rule": "PRIMARY (typical ±0.4 to ±0.6; up to ±1.0 for strong complaints like 'painfully slow'). Driver complains 'too slow' / 'wanted faster' / 'sluggish' -> +0.4 to +1.0 (wants faster). Complains 'too fast' / 'wanted slower' / 'rushed' -> -0.4 to -1.0 (wants slower). Endorses ('I like it', 'just right', 'perfect') -> OMIT."
+        },
+        {
+          "dimension": "eco_vs_flow",
+          "rule": "SECONDARY / INFERENCE (max ±0.3). MUST fire whenever the primary (speed_preference) fires. Primary fires positive (wants faster) -> +0.2 to +0.3 here. Primary fires negative (wants slower) -> -0.2 to -0.3 here. Primary OMITS -> this OMITS too."
+        }
+      ]
+    },
+    {
+      "id": "driving_style",
+      "question": "How was the overall driving style? Did it feel smooth and economical, or quick and decisive?",
+      "satisfaction_rubric": "1 = style felt very wrong. 5 = acceptable but not ideal. 10 = perfectly matched the driver's preference.",
+      "dimension_mappings": [
+        {
+          "dimension": "eco_vs_flow",
+          "rule": "PRIMARY (typical ±0.4 to ±0.6; up to ±1.0 for strong complaints). Complains 'too smooth/cautious/gentle' -> +0.4 to +1.0 (wants more flow). Complains 'too aggressive/jerky/abrupt' -> -0.4 to -1.0 (wants more eco). Endorses ('quick and I like it that way', 'smooth and I prefer that', 'just right') -> OMIT."
+        },
+        {
+          "dimension": "speed_preference",
+          "rule": "SECONDARY / INFERENCE (max ±0.3). MUST fire whenever the primary (eco_vs_flow) fires. Primary positive (wants flow) -> +0.2 to +0.3 here (wants brisker). Primary negative (wants eco) -> -0.2 to -0.3 here (wants calmer). Primary OMITS -> this OMITS too."
+        }
+      ]
+    },
+    {
+      "id": "advance_warning",
+      "question": "When the system was about to do something like an overtake or speed change, did you get enough warning beforehand?",
+      "satisfaction_rubric": "1 = warnings were missing or way too late. 5 = okay but inconsistent. 10 = always knew what was coming.",
+      "dimension_mappings": [
+        {
+          "dimension": "anticipation",
+          "rule": "PRIMARY (typical ±0.4 to ±0.6; up to ±1.0 for strong complaints). 'not enough warning' / 'too late' / 'caught off guard' -> +0.4 to +1.0 (wants more lead time). 'too much warning' / 'over-explained' / 'annoying' -> -0.4 to -1.0 (wants less). 'right amount' / 'good' / 'fine' -> OMIT."
+        },
+        {
+          "dimension": "hmi_verbosity",
+          "rule": "SECONDARY / INFERENCE (max ±0.3). MUST fire whenever the primary (anticipation) fires. Primary positive (wants more warning) -> +0.2 to +0.3 here (wants richer HMI overall). Primary negative (wants less) -> -0.2 to -0.3 here (prefers minimal HMI). Primary OMITS -> this OMITS too."
+        }
+      ]
+    },
+    {
+      "id": "tor_experience",
+      "question": "How did the takeover request feel? Was it gradual and gentle, or quick and urgent? Did the pacing fit you?",
+      "satisfaction_rubric": "1 = pacing was very wrong. 5 = manageable but not ideal. 10 = ideal pacing. Set satisfaction to null if driver did not experience a TOR.",
+      "dimension_mappings": [
+        {
+          "dimension": "tor_firmness",
+          "rule": "PRIMARY (typical ±0.4 to ±0.6; up to ±1.0). Complains 'too slow/dragged/lazy' or wants 'more quick/urgent' -> +0.4 to +1.0 (wants more urgent). Complains 'too sudden/rushed/panicked' -> -0.4 to -1.0 (wants gentler). Endorses ('comfortable', 'just right', 'good pace') -> OMIT."
+        },
+        {
+          "dimension": "eco_vs_flow",
+          "rule": "SECONDARY / INFERENCE (max ±0.3). MUST fire whenever the primary (tor_firmness) fires. Primary positive (wants more urgent TOR) -> +0.2 to +0.3 here (wants more decisive style overall). Primary negative (wants gentler TOR) -> -0.2 to -0.3 here (wants smoother style overall). Primary OMITS -> this OMITS too."
+        }
+      ]
+    },
+    {
+      "id": "system_transparency",
+      "question": "How well did the system explain what it was doing? Would you have liked more information about its decisions, or was it about right?",
+      "satisfaction_rubric": "1 = explanations were terrible (way too much or way too little). 5 = adequate but not great. 10 = perfectly informative without being overwhelming.",
+      "dimension_mappings": [
+        {
+          "dimension": "hmi_verbosity",
+          "rule": "PRIMARY (typical ±0.4 to ±0.6; up to ±1.0). 'wanted more info' / 'didn't know why' / 'unclear' -> +0.4 to +1.0 (wants more). 'too much' / 'overwhelming' / 'cluttered' -> -0.4 to -1.0 (wants less). 'just right' / 'enough' -> OMIT."
+        },
+        {
+          "dimension": "anticipation",
+          "rule": "SECONDARY / INFERENCE (max ±0.3). MUST fire whenever the primary (hmi_verbosity) fires. Primary positive (wants more info) -> +0.2 to +0.3 here (wants earlier heads-up overall). Primary negative (wants less info) -> -0.2 to -0.3 here (prefers minimal alerts). Primary OMITS -> this OMITS too."
+        }
+      ]
+    },
+    {
+      "id": "proactive_suggestions",
+      "question": "While you were driving manually, did the system suggest engaging autonomous mode? Was that helpful, too pushy, or not enough?",
+      "satisfaction_rubric": "1 = annoyingly pushy or absent when needed. 5 = mixed. 10 = perfectly timed and useful suggestions.",
+      "dimension_mappings": [
+        {
+          "dimension": "hmi_verbosity",
+          "rule": "PRIMARY (typical ±0.4 to ±0.6; up to ±1.0). 'too pushy' / 'annoying' / 'nagging' -> -0.4 to -1.0 (wants less). 'not enough' / 'would have liked more' -> +0.4 to +1.0 (wants more). 'just right' / 'helpful' -> OMIT."
+        },
+        {
+          "dimension": "anticipation",
+          "rule": "SECONDARY / INFERENCE (max ±0.3). MUST fire whenever the primary (hmi_verbosity) fires. Primary positive (wants more suggestions) -> +0.2 to +0.3 here (wants earlier alerts overall). Primary negative (wants fewer suggestions) -> -0.2 to -0.3 here (prefers minimal alerts). Primary OMITS -> this OMITS too."
+        }
+      ]
+    }
+  ]
+}

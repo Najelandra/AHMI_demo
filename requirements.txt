@@ -1,0 +1,19 @@
+# ============================================================
+# TrustDrive prototype — core runtime dependencies
+# Install with:  python -m pip install -r requirements.txt
+# ============================================================
+
+openai-whisper>=20231117   # local speech-to-text (pulls in torch CPU automatically)
+sounddevice>=0.4.6         # microphone capture (PortAudio)
+soundfile>=0.12.1          # WAV read/write
+litellm>=1.50.0            # unified LLM client (used for Groq)
+python-dotenv>=1.0.0       # loads GROQ_API_KEY from .env
+edge-tts>=7.0.0            # text-to-speech (Microsoft neural voices, free)
+playsound==1.2.2           # MP3 playback — PINNED: 1.3+ is broken on Windows
+botocore>=1.30.0           # silences cosmetic litellm Bedrock/SageMaker warnings
+
+# ------------------------------------------------------------
+# Slide generation (OPTIONAL — only for build_slides.py):
+#   python -m pip install python-pptx "markitdown[pptx]"
+# Plus system tools: LibreOffice (PDF export) + poppler (pdftoppm, image export)
+# ------------------------------------------------------------

@@ -1,0 +1,91 @@
+{
+  "session_name": "Driver profile onboarding",
+  "mode": "onboarding",
+  "language": "en",
+  "profile_dimensions": [
+    "speed_preference",
+    "eco_vs_flow",
+    "anticipation",
+    "tor_firmness",
+    "hmi_verbosity"
+  ],
+  "max_adjustment": 2.0,
+  "skip_default_value": 5.0,
+  "questions": [
+    {
+      "id": "late_for_meeting",
+      "question": "Imagine you're five minutes late for an important meeting. You're on a highway with light traffic. What do you actually do?",
+      "satisfaction_rubric": "N/A - this is profile setup, not feedback. Always set satisfaction to null.",
+      "dimension_mappings": [
+        {
+          "dimension": "speed_preference",
+          "rule": "PRIMARY (typical ±1.0 to ±1.5; up to ±2.0). Strong push ('drive 20+ over the limit', 'overtake aggressively', 'I never get to meetings late') -> +1.5 to +2.0. Moderate ('slightly over the limit', 'a bit faster', 'try to make up time') -> +0.5 to +1.0. 'Stay at the limit' / 'I'd just be on time' -> 0.0. Calm ('I'd rather be safe', 'I'd accept being late') -> -0.5 to -1.5. 'I never speed even for emergencies' -> -1.5 to -2.0."
+        },
+        {
+          "dimension": "eco_vs_flow",
+          "rule": "SECONDARY / INFERENCE (max ±0.7). MUST fire when primary fires. Primary positive (pushes speed) -> +0.4 to +0.7 (decisive style). Primary negative (calm) -> -0.4 to -0.7 (smooth style). 0 -> 0.0."
+        }
+      ]
+    },
+    {
+      "id": "trip_planning",
+      "question": "When you're about to drive somewhere new, do you plan the route in detail beforehand, glance at the map for a moment, or just start driving and rely on the GPS as you go?",
+      "satisfaction_rubric": "N/A - this is profile setup, not feedback. Always set satisfaction to null.",
+      "dimension_mappings": [
+        {
+          "dimension": "anticipation",
+          "rule": "PRIMARY (typical ±1.0 to ±1.5; up to ±2.0). 'Plan in detail' / 'study the route' / 'review streets' / 'know exactly where I'm going' -> +1.0 to +2.0 (loves early heads-up). 'Glance at the map' / 'quick look' -> +0.3 to +0.7. 'Just start, rely on GPS' / 'figure out as I go' -> -1.0 to -2.0 (last-min driver)."
+        },
+        {
+          "dimension": "hmi_verbosity",
+          "rule": "SECONDARY / INFERENCE (max ±0.7). MUST fire when primary fires. Likes detailed planning -> +0.4 to +0.7 (wants rich info). Just-go / relies on GPS -> -0.4 to -0.7 (minimal info). 0 -> 0.0."
+        }
+      ]
+    },
+    {
+      "id": "gps_sudden_alert",
+      "question": "Imagine you're driving with GPS and it suddenly says 'turn right in two hundred meters' on a route you didn't expect. How does that feel? Helpful, stressful, or just fine?",
+      "satisfaction_rubric": "N/A - this is profile setup, not feedback. Always set satisfaction to null.",
+      "dimension_mappings": [
+        {
+          "dimension": "tor_firmness",
+          "rule": "PRIMARY (typical ±1.0 to ±1.5; up to ±2.0). 'Helpful' / 'I trust it' / 'no problem' / 'I just react' / 'fine' -> +1.0 to +2.0 (OK with urgent system actions; comfortable with quick TOR). 'Depends on the situation' -> 0.0. 'A bit stressful' / 'I'd prefer earlier warnings' -> -0.5 to -1.0 (wants gentler). 'Very stressful' / 'I hate that' / 'I'd brake hard' -> -1.5 to -2.0 (needs very gentle TORs)."
+        },
+        {
+          "dimension": "anticipation",
+          "rule": "SECONDARY / INFERENCE (max ±0.7). MUST fire when primary fires. Primary positive (OK with sudden) -> -0.3 to -0.5 (less lead time needed). Primary negative (stressful) -> +0.4 to +0.7 (wants earlier warnings). 0 -> 0.0."
+        }
+      ]
+    },
+    {
+      "id": "phone_notifications",
+      "question": "On your phone, do you keep many notifications turned on, only the essential ones, or almost none because you prefer to check things manually?",
+      "satisfaction_rubric": "N/A - this is profile setup, not feedback. Always set satisfaction to null.",
+      "dimension_mappings": [
+        {
+          "dimension": "hmi_verbosity",
+          "rule": "PRIMARY (typical ±1.0 to ±1.5; up to ±2.0). 'Many notifications' / 'I want to know everything' / 'all apps' -> +1.0 to +2.0 (loves rich info). 'Only essential' / 'just the important ones' -> +0.0 to +0.3. 'Almost none' / 'I check manually' / 'I hate notifications' / 'too distracting' -> -1.0 to -2.0 (minimal info preference)."
+        },
+        {
+          "dimension": "anticipation",
+          "rule": "SECONDARY / INFERENCE (max ±0.7). MUST fire when primary fires. Loves notifications -> +0.4 to +0.7 (wants early alerts everywhere). Hates them -> -0.4 to -0.7 (prefers minimal heads-up). 0 -> 0.0."
+        }
+      ]
+    },
+    {
+      "id": "passenger_pet_peeve",
+      "question": "When you're a passenger in someone else's car, what bothers you the most about how they drive? Maybe they're too slow, too aggressive, brake too late, don't anticipate well, or maybe nothing really bothers you?",
+      "satisfaction_rubric": "N/A - this is profile setup, not feedback. Always set satisfaction to null.",
+      "dimension_mappings": [
+        {
+          "dimension": "eco_vs_flow",
+          "rule": "PRIMARY (typical ±1.0 to ±1.5; up to ±2.0). 'Too slow' / 'too cautious' / 'over-careful' / 'doesn't go fast enough' (complaining about slow others) -> +1.0 to +2.0 (user is decisive-style). 'Too aggressive' / 'too abrupt' / 'reckless' / 'brakes suddenly' / 'doesn't anticipate' -> -1.0 to -2.0 (user is smooth-style). 'Nothing really bothers me' / 'fine' -> 0.0."
+        },
+        {
+          "dimension": "speed_preference",
+          "rule": "SECONDARY / INFERENCE (max ±0.7). MUST fire when primary fires. Hates slow drivers -> +0.4 to +0.7 (brisker speed preference). Hates aggressive drivers -> -0.4 to -0.7 (calmer speed). 0 -> 0.0."
+        }
+      ]
+    }
+  ]
+}

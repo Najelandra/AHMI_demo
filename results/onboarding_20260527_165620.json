@@ -1,0 +1,149 @@
+{
+  "session_id": "onboarding_20260527_165620",
+  "session_name": "Driver profile onboarding",
+  "timestamp": "20260527_165620",
+  "mode": "onboarding",
+  "language": "en",
+  "whisper_model": "base",
+  "questions_source": "questions\\onboarding.json",
+  "results": [
+    {
+      "question_id": "late_for_meeting",
+      "question": "Imagine you're five minutes late for an important meeting. You're on a highway with light traffic. What do you actually do?",
+      "audio_file": "results\\audio\\20260527_165620_onb_q1_late_for_meeting.wav",
+      "duration_s": 2.5,
+      "transcript": "overtake some cars.",
+      "adjustments": {
+        "speed_preference": 1.0,
+        "eco_vs_flow": 0.5
+      },
+      "profile_changes": {
+        "speed_preference": {
+          "before": 5.0,
+          "after": 6.0,
+          "delta": 1.0,
+          "delta_raw": 1.0
+        },
+        "eco_vs_flow": {
+          "before": 5.0,
+          "after": 5.5,
+          "delta": 0.5,
+          "delta_raw": 0.5
+        }
+      },
+      "reasoning": "The driver expressed a desire to overtake, indicating a preference for faster driving.",
+      "key_phrases": [
+        "overtake some cars"
+      ]
+    },
+    {
+      "question_id": "trip_planning",
+      "question": "When you're about to drive somewhere new, do you plan the route in detail beforehand, glance at the map for a moment, or just start driving and rely on the GPS as you go?",
+      "audio_file": "results\\audio\\20260527_165620_onb_q2_trip_planning.wav",
+      "duration_s": 3.12,
+      "transcript": "I just rely on the GPS.",
+      "adjustments": {
+        "anticipation": -1.0,
+        "hmi_verbosity": -0.4
+      },
+      "profile_changes": {
+        "anticipation": {
+          "before": 5.0,
+          "after": 4.0,
+          "delta": -1.0,
+          "delta_raw": -1.0
+        },
+        "hmi_verbosity": {
+          "before": 5.0,
+          "after": 4.6,
+          "delta": -0.4,
+          "delta_raw": -0.4
+        }
+      },
+      "reasoning": "The driver endorsed a last-minute driving style by stating they just rely on the GPS.",
+      "key_phrases": [
+        "I just rely on the GPS"
+      ]
+    },
+    {
+      "question_id": "gps_sudden_alert",
+      "question": "Imagine you're driving with GPS and it suddenly says 'turn right in two hundred meters' on a route you didn't expect. How does that feel? Helpful, stressful, or just fine?",
+      "audio_file": "results\\audio\\20260527_165620_onb_q3_gps_sudden_alert.wav",
+      "duration_s": 1.38,
+      "transcript": "stressful",
+      "adjustments": {
+        "tor_firmness": -1.5
+      },
+      "profile_changes": {
+        "tor_firmness": {
+          "before": 5.0,
+          "after": 3.5,
+          "delta": -1.5,
+          "delta_raw": -1.5
+        }
+      },
+      "reasoning": "The driver complained about the system's behavior, stating it was stressful.",
+      "key_phrases": [
+        "stressful"
+      ]
+    },
+    {
+      "question_id": "phone_notifications",
+      "question": "On your phone, do you keep many notifications turned on, only the essential ones, or almost none because you prefer to check things manually?",
+      "audio_file": "results\\audio\\20260527_165620_onb_q4_phone_notifications.wav",
+      "duration_s": 3.09,
+      "transcript": "I turn off all minorifications.",
+      "adjustments": {
+        "hmi_verbosity": -1.0
+      },
+      "profile_changes": {
+        "hmi_verbosity": {
+          "before": 4.6,
+          "after": 3.6,
+          "delta": -1.0,
+          "delta_raw": -1.0
+        }
+      },
+      "reasoning": "The driver complained about notifications by stating they turn off all minorifications, indicating a preference for minimal information.",
+      "key_phrases": [
+        "turn off all minorifications"
+      ]
+    },
+    {
+      "question_id": "passenger_pet_peeve",
+      "question": "When you're a passenger in someone else's car, what bothers you the most about how they drive? Maybe they're too slow, too aggressive, brake too late, don't anticipate well, or maybe nothing really bothers you?",
+      "audio_file": "results\\audio\\20260527_165620_onb_q5_passenger_pet_peeve.wav",
+      "duration_s": 2.63,
+      "transcript": "If they are too aggressive, that bothers me.",
+      "adjustments": {
+        "eco_vs_flow": -1.0,
+        "speed_preference": -0.4
+      },
+      "profile_changes": {
+        "eco_vs_flow": {
+          "before": 5.5,
+          "after": 4.5,
+          "delta": -1.0,
+          "delta_raw": -1.0
+        },
+        "speed_preference": {
+          "before": 6.0,
+          "after": 5.6,
+          "delta": -0.4,
+          "delta_raw": -0.4
+        }
+      },
+      "reasoning": "The driver complained about aggressive driving behavior.",
+      "key_phrases": [
+        "too aggressive"
+      ]
+    }
+  ],
+  "profile_after": {
+    "speed_preference": 5.6,
+    "eco_vs_flow": 4.5,
+    "anticipation": 4.0,
+    "tor_firmness": 3.5,
+    "hmi_verbosity": 3.6
+  }
+}

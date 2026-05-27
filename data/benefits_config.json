@@ -1,0 +1,14 @@
+{
+  "_comment": "Reference values for the proactive L3 suggestion benefit calculation. Tune these to match your demo scenario.",
+  "highway_km": 20,
+  "monthly_workdays": 22,
+  "system_avg_speed_kmh": 110,
+  "system_fuel_l_per_100km": 5.5,
+  "fuel_cost_eur_per_liter": 1.70,
+  "user_baseline_speed_kmh": 100,
+  "speed_kmh_per_unit": 3,
+  "user_baseline_fuel_l_per_100km": 6.0,
+  "fuel_l_per_unit": 0.3,
+  "fatigue_reduction_pct": 65,
+  "accident_risk_reduction_pct": 40
+}
