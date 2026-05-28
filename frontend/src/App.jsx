@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { api } from './api.js'
+import { stopSpeaking } from './utils/tts.js'
 import ProfilePanel from './components/ProfilePanel.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
 import OnboardingPage from './pages/OnboardingPage.jsx'
@@ -20,6 +21,11 @@ export default function App() {
   const [profile, setProfile] = useState(null)
   const [profileExists, setProfileExists] = useState(false)
   const [health, setHealth] = useState(null)
+  const [ttsEnabled, setTtsEnabled] = useState(true)
+
+  // Stop any speech when the user switches tabs
+  const handleTabChange = (id) => { stopSpeaking(); setPage(id) }
+  const toggleTts = () => { stopSpeaking(); setTtsEnabled((v) => !v) }
 
   const reloadProfile = useCallback(async () => {
     try {
@@ -42,7 +48,7 @@ export default function App() {
     api.health().then(setHealth).catch(() => setHealth({ status: 'error', groq_key_set: false }))
   }, [reloadProfile])
 
-  const pageProps = { profile, profileExists, onProfileUpdated: reloadProfile }
+  const pageProps = { profile, profileExists, onProfileUpdated: reloadProfile, ttsEnabled }
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -55,17 +61,27 @@ export default function App() {
             <p className="text-[10px] text-slate-500 leading-tight">L3 Autonomous Driving Interface</p>
           </div>
         </div>
-        {health && (
-          <div
-            className={`text-xs px-2.5 py-1 rounded-full border ${
-              health.groq_key_set
-                ? 'bg-green-900/30 border-green-700/50 text-green-400'
-                : 'bg-red-900/30 border-red-700/50 text-red-400'
-            }`}
+        <div className="flex items-center gap-3">
+          {/* TTS toggle */}
+          <button
+            onClick={toggleTts}
+            title={ttsEnabled ? 'Mute voice' : 'Enable voice'}
+            className={`text-lg transition-opacity ${ttsEnabled ? 'opacity-100' : 'opacity-30'}`}
           >
-            {health.groq_key_set ? '● Groq connected' : '● Groq key missing'}
-          </div>
-        )}
+            🔊
+          </button>
+          {health && (
+            <div
+              className={`text-xs px-2.5 py-1 rounded-full border ${
+                health.groq_key_set
+                  ? 'bg-green-900/30 border-green-700/50 text-green-400'
+                  : 'bg-red-900/30 border-red-700/50 text-red-400'
+              }`}
+            >
+              {health.groq_key_set ? '● Groq connected' : '● Groq key missing'}
+            </div>
+          )}
+        </div>
       </header>
 
       {/* ── Tab bar ────────────────────────────────────────────────────── */}
@@ -73,7 +89,7 @@ export default function App() {
         {TABS.map((t) => (
           <button
             key={t.id}
-            onClick={() => setPage(t.id)}
+            onClick={() => handleTabChange(t.id)}
             className={`px-4 py-3 text-sm font-medium whitespace-nowrap border-b-2 transition-colors ${
               page === t.id
                 ? 'border-blue-500 text-blue-400'

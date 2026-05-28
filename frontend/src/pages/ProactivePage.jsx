@@ -3,8 +3,9 @@
  *
  * Flow: idle → loading suggestion → popup shown → record response → transcribing → classifying → result
  */
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { api } from '../api.js'
+import { speak, stopSpeaking } from '../utils/tts.js'
 import AudioRecorder from '../components/AudioRecorder.jsx'
 
 const P = { IDLE: 'idle', LOADING: 'load', POPUP: 'popup', RECORDING: 'rec', TX: 'tx', CLASSIFYING: 'cl', RESULT: 'res', ERR: 'err' }
@@ -15,9 +16,17 @@ const DECISION_STYLE = {
   unclear: { bg: 'bg-amber-900/20',  border: 'border-amber-500/30',  text: 'text-amber-400',  icon: '❓', label: 'Unclear — staying in manual mode' },
 }
 
-export default function ProactivePage({ profileExists }) {
+export default function ProactivePage({ profileExists, ttsEnabled }) {
   const [phase, setPhase] = useState(P.IDLE)
   const [suggestion, setSuggestion] = useState(null)
+
+  // Speak the popup text when it appears
+  useEffect(() => {
+    if (phase === P.POPUP && suggestion?.spoken_text && ttsEnabled) {
+      speak(suggestion.spoken_text)
+    }
+    return () => { if (phase === P.POPUP) stopSpeaking() }
+  }, [phase, suggestion, ttsEnabled]) // eslint-disable-line react-hooks/exhaustive-deps
   const [transcript, setTranscript] = useState('')
   const [result, setResult] = useState(null)
   const [error, setError] = useState(null)

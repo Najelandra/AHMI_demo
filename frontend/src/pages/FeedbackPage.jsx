@@ -6,6 +6,7 @@
  */
 import { useState, useEffect } from 'react'
 import { api } from '../api.js'
+import { speak, stopSpeaking } from '../utils/tts.js'
 import AudioRecorder from '../components/AudioRecorder.jsx'
 
 const P = { INTRO: 'intro', QUESTION: 'q', TX: 'tx', SCORING: 'sc', RESULT: 'res', SAVING: 'save', DONE: 'done', ERR: 'err' }
@@ -50,7 +51,7 @@ function ChangeRow({ dim, c }) {
   )
 }
 
-export default function FeedbackPage({ profile, profileExists, onProfileUpdated }) {
+export default function FeedbackPage({ profile, profileExists, onProfileUpdated, ttsEnabled }) {
   const [bank, setBank] = useState(null)
   const [phase, setPhase] = useState(P.INTRO)
   const [idx, setIdx] = useState(0)
@@ -67,6 +68,14 @@ export default function FeedbackPage({ profile, profileExists, onProfileUpdated 
       .then(setBank)
       .catch((e) => { setError(e.message); setPhase(P.ERR) })
   }, [])
+
+  // Speak the question whenever a new one appears
+  useEffect(() => {
+    if (phase === P.QUESTION && q && ttsEnabled) {
+      speak(q.question)
+    }
+    return () => { if (phase === P.QUESTION) stopSpeaking() }
+  }, [phase, idx, ttsEnabled]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const questions = bank?.questions ?? []
   const q = questions[idx]
